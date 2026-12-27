@@ -19,6 +19,9 @@
         schemaVersion = 1;
         appId = "hanix.resume";
         instanceId = "resume";
+        title = "Resume";
+        description = "Public resume and professional profile.";
+        sourceRevision = if self ? rev then self.rev else if self ? dirtyRev then self.dirtyRev else "uncommitted";
         version = "0.1.1";
         systems = [ system ];
         capabilities = { web = true; sso = false; storage = false; vip = true; };
