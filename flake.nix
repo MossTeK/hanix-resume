@@ -12,8 +12,14 @@
         runtimeInputs = [ pkgs.python3 ];
         text = ''exec python3 ${./server.py} --site ${./site} "$@"'';
       };
+      iconPackage = pkgs.runCommand "hanix-resume-icon" { } ''
+        install -Dm444 ${./assets/hanix-app.svg} "$out/share/hanix/icon.svg"
+      '';
+      lightIconPackage = pkgs.runCommand "hanix-resume-light-icon" { } ''
+        install -Dm444 ${./assets/hanix-app-light.svg} "$out/share/hanix/icon.svg"
+      '';
     in {
-      packages.${system}.default = package;
+      packages.${system} = { default = package; hanixIcon = iconPackage; hanixIconLight = lightIconPackage; };
       nixosModules.default = ./module.nix;
       hanixApps.resume = {
         schemaVersion = 1;
@@ -21,6 +27,10 @@
         instanceId = "resume";
         title = "Resume";
         description = "Public resume and professional profile.";
+        icon = "/assets/apps/resume.svg";
+        lightIcon = "/assets/apps/light/resume.svg";
+        iconAsset = iconPackage;
+        lightIconAsset = lightIconPackage;
         sourceRevision = if self ? rev then self.rev else if self ? dirtyRev then self.dirtyRev else "uncommitted";
         version = "0.1.1";
         systems = [ system ];
@@ -42,6 +52,8 @@
         nativeBuildInputs = [ pkgs.python3 ];
       } ''
         test -s ${./site}/index.html
+        test -s ${iconPackage}/share/hanix/icon.svg
+        test -s ${lightIconPackage}/share/hanix/icon.svg
         test -s ${./site}/favicon.svg
         test -s ${./site}/Jacob-Moss-Resume.html
         python3 -m py_compile ${./server.py}

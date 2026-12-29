@@ -1,0 +1,14 @@
+{
+  "appIcons": [
+    {
+      "id": "resume",
+      "name": "Resume",
+      "source": "https://github.com/MossTeK/hanix-resume/blob/main/site/favicon.svg",
+      "blob_sha": "1151a2792931b61c483b89cab657d9dd5b29c49e",
+      "license": {
+        "type": "Existing user-owned resume site asset; inherited repository terms"
+      },
+      "modification": "Unmodified."
+    }
+  ]
+}
